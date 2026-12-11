@@ -1,5 +1,25 @@
 #include "sudoku.h"
-
+Patrat *** setUpPuzzle(int ** puzzle){
+ Patrat *** sudoku;
+ int i,j;
+ //alocare dinamica
+ sudoku=(Patrat***)malloc(sizeof(Patrat**)*9);
+ for(i=0; i<9; i++){
+	sudoku[i]=(Patrat**)malloc(sizeof(Patrat*)*9);
+for(j=0; j<9; j++){
+	sudoku[i][j]=(Patrat*)malloc(sizeof(Patrat)*9);
+	sudoku[i][j]->number=puzzle[i][j];
+	sudoku[i][j]->row=i;
+	sudoku[i][j]->column=j;
+	if(sudoku[i][j]->number!=0){
+	sudoku[i][j]->code=POSSIBLE;
+	}
+	else{
+		sudoku[i][j]->code=0x0;
+	}
+}
+}	
+}
 int ** createPuzzle(){
 	int ** puzzle;
 	int i,j;
