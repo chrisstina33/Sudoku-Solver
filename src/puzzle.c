@@ -1,10 +1,22 @@
 #include "sudoku.h" //header file
 
+Sudoku * creeazaSudoku(Patrat *** patratele, Cutie ** cutiute){
+	Sudoku * sudoku;
+	sudoku=malloc(sizeof(Sudoku));
+	sudoku->patratele=patratele;
+	sudoku->cutiute=cutiute;
+	return sudoku;
+
+}
+
 Patrat *** setUpPuzzle(int ** puzzle){
  Patrat *** sudoku;
+ Cutiuta ** cutiute;
+ int cutieCurenta=0;
  int i,j;
  //alocare dinamica
  sudoku=(Patrat***)malloc(sizeof(Patrat**)*9);
+ cutiute=createCutiute();
  for(i=0; i< SIZE_ROWS; i++){
 	sudoku[i]=(Patrat**)malloc(sizeof(Patrat*)*9);
 for(j=0; j<SIZE_COLUMNS; j++){
@@ -13,9 +25,28 @@ for(j=0; j<SIZE_COLUMNS; j++){
 	sudoku[i][j]->row=i;
 	sudoku[i][j]->column=j;
 	sudoku[i][j]->solvable=9;
+	cutiute[cutieCurenta]->patratele[cutiute[cutieCurenta]->numbers] = sudoku[i][j];
+	cutiute[cutieCurenta]->numbers++;
+	sudoku[i][j]->cutiuta=cutiute[cutieCurenta];
+	cutiute[cutieCurenta]->numbers++;
 	//initializez matricea possible cu 0
 	for(x=0; x<SIZE_ROWS; x++){
 		sudoku[i][j]->possible[x]=0;
+	}
+	if(j==2){
+		cutieCurenta++; //ma duc pe urmatoarea cutiuta
+	}
+	if(j==5){
+		cutieCurenta++;
+	}
+
+	cutieCurenta-=2;
+
+	if(i==2){
+		cutieCurenta=3;
+	}
+	if(i==5){
+		cutieCurenta=6;
 	}
 }
 }	
@@ -26,11 +57,12 @@ for(j=0; j<SIZE_COLUMNS; j++){
 	if(sudoku[i][j]->number!=0){ //it has a number
 		sudoku[i][j]->solvable=0;
 		updateSudoku(sudoku,i,j);
+		updateCutii(sudoku,i,j);
 		UNSOLVED--;
 	}
 	}
 }
-	return sudoku;
+	return createSudoku(sudoku,cutiute);
 }
 
 int updateSudoku(Patrat *** sudoku, int row, int column){
@@ -49,21 +81,26 @@ int updateSudoku(Patrat *** sudoku, int row, int column){
 			sudoku[row][x]->solvable--;
 		}
 		sudoku[row][x]->possible[number-1]=1;
+		return 1;
 
 	}
-	return 1;
 }
-checkPuzzle(Patrat *** sudoku){
+
+int checkPuzzle(Patrat *** sudoku, Cutiuta ** cutiute){
 	int i,j,x;
 	/*looping thru rows*/
 	for(i=0; i<SIZE_ROWS; i++){
 		for(j=0; j<SIZE_COLUMNS; j++){
 			if(sudoku[i][j]->solvable==0){
-				solveSquare(sudoku,i,j);
+				solveSquare(sudoku[i][j]);
+				updateSudoku(sudoku,i,j);
+				updateCutii(sudoku,i,j);
 			}
 		}
 	}
-	return 1;
+
+		return cutiiSingle(sudoku, cutiute);
+
 }						
 
 
