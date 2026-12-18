@@ -78,6 +78,7 @@ int **puzzle;
 
 
 ## Functions 
+```bash
 Sudoku * creeazaSudoku
 Patrat *** setUpPuzzle
 updateSudoku (type: int)
@@ -87,7 +88,7 @@ solveSquare (type: int)
 cutiiSingle (type: int)
 Cutiuta ** createCutiute
 updateCutii (type: int)
-
+```
 
 ## Predefined functions in C
 ```bash
