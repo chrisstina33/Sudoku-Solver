@@ -99,7 +99,10 @@ int checkPuzzle(Patrat *** sudoku, Cutiuta ** cutiute){
 		}
 	}
 
-		return cutiiSingle(sudoku, cutiute);
+		if(cutiiSingle(sudoku, cutiute)){
+			return 1;
+		}
+		return checkRows(sudoku, boxes);
 
 }						
 

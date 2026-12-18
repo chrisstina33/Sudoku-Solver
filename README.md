@@ -88,6 +88,7 @@ solveSquare (type: int)
 cutiiSingle (type: int)
 Cutiuta ** createCutiute
 updateCutii (type: int)
+printPuzzle (type: void)
 ```
 
 ## Predefined functions in C
